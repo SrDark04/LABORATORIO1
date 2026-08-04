@@ -22,6 +22,14 @@
 	3. Ejecute y revise la salida por pantalla. 
 	4. Cambie el incio con 'start()' por 'run()'. Cómo cambia la salida?, por qué?.
 
+	R/ con run la salida que obtenemos de la consola es:
+	![alt text](image.png)
+
+	por otro lador ccuando cambiamos el .run por el .start en el ejecutor de los hilos obtenemos:
+	![alt text](image-1.png)
+
+	la salida cambia en el orden, en el .run salen en orden y cn el .start salen en desorden, esto sucede por que con el .start se inician y ejecutan los 3 hilos todos al mismo tiempo, mmienstras que con el .run se ejecutan los hilos con un orden que decidamos y les demos.
+
 **Parte II - Ejercicio Black List Search**
 
 

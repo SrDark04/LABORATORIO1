@@ -13,6 +13,14 @@ public class CountThreadsMain {
     
     public static void main(String a[]){
         
+        CountThread h1 = new CountThread(0, 99);
+        CountThread h2 = new CountThread(100, 199);
+        CountThread h3 = new CountThread(200, 299);
+
+
+        h1.start();
+        h2.start();
+        h3.start();
     }
     
 }

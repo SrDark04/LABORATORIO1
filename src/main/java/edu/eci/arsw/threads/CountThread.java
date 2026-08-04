@@ -9,6 +9,23 @@ package edu.eci.arsw.threads;
  *
  * @author hcadavid
  */
-public class CountThread {
-    
+public class CountThread extends Thread {
+    private int A;
+    private int B;
+
+    /**
+     * @param A
+     * @param B
+     */
+    public CountThread(int A, int B){
+        this.A = A;
+        this.B = B;
+    }
+
+    public void run() {
+        for (int i=A;i<=B;i++){
+            System.out.println(Thread.currentThread().getName() + ": " + i);
+        }
+    }
+
 }
