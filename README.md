@@ -16,11 +16,38 @@
 **Parte I - Introducción a Hilos en Java**
 
 1. De acuerdo con lo revisado en las lecturas, complete las clases CountThread, para que las mismas definan el ciclo de vida de un hilo que imprima por pantalla los números entre A y B.
+
+	R// La clase CountThread debe extender Thread y sobrescribir el método run() para que imprima los números entre A y B, esto demostrado en la imagen a continuación.
+
+	![](img/FirstPointCountThread.png)
+
 2. Complete el método __main__ de la clase CountMainThreads para que:
 	1. Cree 3 hilos de tipo CountThread, asignándole al primero el intervalo [0..99], al segundo [99..199], y al tercero [200..299].
+	
+		R// Para crear los hilos, debemos instanciar la clase CountThread con los intevalos indicados, ahora si bien el ejerecicio original nos pide numeros fijos el ejercicio se puede hacer mas generico y crear un metodo que reciba los intervalos y cree los hilos de manera dinamica, pero para este caso se hara de la manera solicitada, siempre manejando esto en 3 hilos.
+
+	- Hilos instanceados con el ejercicio original:
+	![](img/ThreadsInstance.png)
+
+	- Hilos instanceados con el ejercicio modificado:
+	![](img/DinamicThreads.png)
+	![](img/FirstPointClassComplete.png)
+
 	2. Inicie los tres hilos con 'start()'.
-	3. Ejecute y revise la salida por pantalla. 
+
+		R// Para iniciar los hilos, debemos llamar al metodo start() de cada hilo, esto hara que el metodo run() de cada hilo se ejecute en paralelo.
+
+	3. Ejecute y revise la salida por pantalla.
+
+		R// La salida por pantalla sera la impresion de los numeros entre 0 y 299, pero no necesariamente en orden, ya que los hilos se ejecutan en paralelo y pueden imprimir los numeros en cualquier orden, como podemos evidenciar en la siguiente imagen.
+
+		![](img/FirstPointStart.png)
+
 	4. Cambie el incio con 'start()' por 'run()'. Cómo cambia la salida?, por qué?.
+
+		R// Al cambiar el inicio con 'start()' por 'run()', los hilos no se ejecutan en paralelo, sino que se ejecutan de manera secuencial, es decir, primero se ejecuta el hilo 1, luego el hilo 2 y finalmente el hilo 3, esto hace que la salida por pantalla sea la impresion de los numeros entre 0 y 299 en orden, como podemos evidenciar en la siguiente imagen.
+
+		![](img/FirstPointRun.png)
 
 **Parte II - Ejercicio Black List Search**
 
