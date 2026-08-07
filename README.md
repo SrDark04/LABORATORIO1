@@ -118,13 +118,19 @@ Con lo anterior, y con los tiempos de ejecución dados, haga una gráfica de tie
 
 **Parte IV - Ejercicio Black List Search**
 
+R/ ![alt text](image.png)
+
 1. Según la [ley de Amdahls](https://www.pugetsystems.com/labs/articles/Estimating-CPU-Performance-using-Amdahls-Law-619/#WhatisAmdahlsLaw?):
 
 	![](img/ahmdahls.png), donde _S(n)_ es el mejoramiento teórico del desempeño, _P_ la fracción paralelizable del algoritmo, y _n_ el número de hilos, a mayor _n_, mayor debería ser dicha mejora. Por qué el mejor desempeño no se logra con los 500 hilos?, cómo se compara este desempeño cuando se usan 200?. 
 
+R/ Según la Ley de Amdahl cuando n crece, P/n tiende a 0 y S(n) se acerca a un límite predefinido (1/(1-P)). Esto significa que en cierto momento agregar más hilos deja de mostar mejores resultado en tiempo. los datos lo confirman: de N=200 (108,306 ms) a N=500 (108,779 ms), el tiempo no mejoró, sino que empeoró ligeramente (-0.4%), a pesar de usar 2.5 más hilos. Esto es justo el efecto que esperabamos ya se alcanzó el techo teórico de Amdahl para este problema, y el overhead real de crear y gestionar cientos de hilos adicionales, empieza a pesar más que cualquier ganancia marginal  de hecho, aquí ya supera esa ganancia y el tiempo se revierte levemente. Con 200 y 500 el desempeño es prácticamente el mismo, lo que demuestra que ir más allá de 200 hilos ya no aporta ningún beneficio real para este problema.
+
 2. Cómo se comporta la solución usando tantos hilos de procesamiento como núcleos comparado con el resultado de usar el doble de éste?.
+
+R/ Con 12 núcleos osea hilos = a ncleos dio 119,134 msy en  N=24 el doble de núcleos dio 114,188 ms  es decir que usar el doble de hilos que de núcleos fue más rápido, con una mejora del 4.2%. Esto muestra que para este caso aumentar el número de hilos por encima del número de núcleos disponibles siguió mejorando el tiempo de ejecución en lugar de empeorarlo.
 
 3. De acuerdo con lo anterior, si para este problema en lugar de 100 hilos en una sola CPU se pudiera usar 1 hilo en cada una de 100 máquinas hipotéticas, la ley de Amdahls se aplicaría mejor?. Si en lugar de esto se usaran c hilos en 100/c máquinas distribuidas (siendo c es el número de núcleos de dichas máquinas), se mejoraría?. Explique su respuesta.
 
-
+R/ Usar 1 hilo por máquina en 100 máquinas evita que los hilos compitan entre sí por los mismos núcleos, algo que sí ocurre cuando se usan 100 hilos en una sola CPU. Usar c hilos en 100/c máquinas combina lo mejor de los 2 casos, cada máquina aprovecha sus propios núcleos sin que sus hilos compitan entre sí, y al haber menos máquinas que en el escenario anterior también se reduce la coordinación necesaria entre ellas  por lo que debería dar el mejor desempeño de los tres.
 
