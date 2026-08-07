@@ -120,6 +120,8 @@ R// La gráfica muestra que aumentar el número de hilos no produce una mejora l
 
 ![](img/ThirdPoint.png)
 
+![](img/DataTableVisualVM.png)
+Observación: El mayor incremento de rendimiento se presenta al pasar de 1 a 12 hilos, reduciendo el tiempo de ejecución en aproximadamente un 45.34%. A partir de 12 hilos, las mejoras son cada vez menores y, al utilizar 100 hilos, el tiempo incluso aumenta ligeramente respecto a 50 hilos. Esto evidencia que incrementar el número de hilos por encima de la capacidad efectiva de procesamiento del equipo no garantiza un mejor rendimiento.
 
 **Parte IV - Ejercicio Black List Search**
 
