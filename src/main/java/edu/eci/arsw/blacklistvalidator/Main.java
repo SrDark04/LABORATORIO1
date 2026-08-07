@@ -10,20 +10,23 @@ import java.util.List;
 public class Main {
 
     public static void main(String a[]) {
-        System.out.println("Núcleos disponibles: " + Runtime.getRuntime().availableProcessors());
+        int cores = Runtime.getRuntime().availableProcessors();
+        String ip = "202.24.34.55";
+        int[] valoresN = { 1, cores, cores * 2, 50, 100 };
 
-        int[] valoresN = {12, 24, 200, 500};
-        String ip = "200.24.34.55"; 
+        System.out.println("Nucleos disponibles: " + cores);
+        System.out.println("IP evaluada: " + ip);
 
         for (int n : valoresN) {
-            HostBlackListsValidator hblv = new HostBlackListsValidator();
+            HostBlackListsValidator validator = new HostBlackListsValidator();
 
             long inicio = System.nanoTime();
-            List<Integer> blackListOcurrences = hblv.checkHost(ip, n);
+            List<Integer> blackListOcurrences = validator.checkHost(ip, n);
             long fin = System.nanoTime();
 
-            System.out.println("N=" + n + " -> tiempo: " + (fin - inicio) / 1_000_000 + " ms"
-                    + blackListOcurrences.size());
+            System.out.println("N = " + n
+                    + " | tiempo = " + ((fin - inicio) / 1_000_000.0) + " ms"
+                    + " | ocurrencias = " + blackListOcurrences.size());
         }
     }
 }
